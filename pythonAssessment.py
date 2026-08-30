@@ -1,8 +1,7 @@
 import re
 
-# The full news article
 article_text = """
-ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
+ ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
 
 ACME Inc., a leading innovator in culinary technology, has launched a groundbreaking new device that promises to revolutionize the way apple pies are made. Dubbed the “Apple Pie Master,” this machine combines cutting-edge technology with traditional baking techniques to automate the entire pie-making process, ensuring perfect pies every time.
 
@@ -41,19 +40,18 @@ Looking ahead, ACME Inc. plans to expand its range of automated baking machines.
 The Apple Pie Master from ACME Inc. represents a significant advancement in the field of culinary technology. By automating the process of baking apple pies, this machine not only makes baking more accessible but also sets a new standard for the integration of technology in traditional cooking practices. As more consumers and businesses adopt this technology, it could well redefine our cooking experiences and expectations.
 """
 
-# Count a specific word
 def count_specific_word(text, search_word):
-    words = re.findall(r"\b\w+\b", text.lower())
+    words = text.lower().split()
     count = 0
 
     for word in words:
+        word = word.strip(".,!?")
+
         if word == search_word.lower():
-            count = count + 1
+            count += 1
 
     return count
 
-
-# Find the most common word
 def identify_most_common_word(text):
     words = re.findall(r"\b\w+\b", text.lower())
 
@@ -61,59 +59,44 @@ def identify_most_common_word(text):
         return None
 
     word_counts = {}
-    index = 0
 
-    # Count each word using a while loop
-    while index < len(words):
-        word = words[index]
-
+    for word in words:
         if word in word_counts:
-            word_counts[word] = word_counts[word] + 1
+            word_counts[word] += 1
         else:
             word_counts[word] = 1
-
-        index = index + 1
 
     most_common = None
     highest_count = 0
 
-    # Find the word with the highest count
     for word in word_counts:
         if word_counts[word] > highest_count:
-            highest_count = word_counts[word]
             most_common = word
+            highest_count = word_counts[word]
 
     return most_common
 
-
-# Calculate the average word length
 def calculate_average_word_length(text):
     words = re.findall(r"\b\w+\b", text)
 
     if len(words) == 0:
         return 0
 
-    total_length = 0
+    total = 0
 
     for word in words:
-        total_length = total_length + len(word)
+        total += len(word)
 
-    average = total_length / len(words)
+    return total / len(words)
 
-    return average
-
-
-# Count paragraphs
 def count_paragraphs(text):
     if text == "":
         return 1
 
     paragraphs = text.strip().split("\n\n")
-
     return len(paragraphs)
 
 
-# Count sentences
 def count_sentences(text):
     if text == "":
         return 1
@@ -123,34 +106,14 @@ def count_sentences(text):
 
     for sentence in sentences:
         if sentence.strip() != "":
-            count = count + 1
+            count += 1
 
     return count
 
-
-# Choose a word to search for
 search_word = "apple"
 
-
-# Run the functions
-word_count = count_specific_word(article_text, search_word)
-
-most_common_word = identify_most_common_word(article_text)
-
-average_word_length = calculate_average_word_length(article_text)
-
-paragraph_count = count_paragraphs(article_text)
-
-sentence_count = count_sentences(article_text)
-
-
-# Display the results
-print("NEWS ARTICLE ANALYSIS")
-print("---------------------")
-
-print("Word searched:", search_word)
-print("Number of occurrences:", word_count)
-print("Most common word:", most_common_word)
-print("Average word length:", average_word_length)
-print("Number of paragraphs:", paragraph_count)
-print("Number of sentences:", sentence_count)
+print("Word count:", count_specific_word(article_text, search_word))
+print("Most common word:", identify_most_common_word(article_text))
+print("Average word length:", calculate_average_word_length(article_text))
+print("Paragraphs:", count_paragraphs(article_text))
+print("Sentences:", count_sentences(article_text))
