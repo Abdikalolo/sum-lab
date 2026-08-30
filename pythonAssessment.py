@@ -1,5 +1,6 @@
 import re
 
+# The full news article
 article_text = """
 ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
 
@@ -40,100 +41,99 @@ Looking ahead, ACME Inc. plans to expand its range of automated baking machines.
 The Apple Pie Master from ACME Inc. represents a significant advancement in the field of culinary technology. By automating the process of baking apple pies, this machine not only makes baking more accessible but also sets a new standard for the integration of technology in traditional cooking practices. As more consumers and businesses adopt this technology, it could well redefine our cooking experiences and expectations.
 """
 
+# Count a specific word
 def count_specific_word(text, search_word):
-    """Count occurrences of a specific word, ignoring case."""
     words = re.findall(r"\b\w+\b", text.lower())
-    search_word = search_word.lower()
-
     count = 0
 
     for word in words:
-        if word == search_word:
-            count += 1
+        if word == search_word.lower():
+            count = count + 1
 
     return count
 
 
+# Find the most common word
 def identify_most_common_word(text):
-    """Return the most frequently occurring word."""
     words = re.findall(r"\b\w+\b", text.lower())
 
-    if not words:
+    if len(words) == 0:
         return None
 
     word_counts = {}
     index = 0
 
+    # Count each word using a while loop
     while index < len(words):
         word = words[index]
 
         if word in word_counts:
-            word_counts[word] += 1
+            word_counts[word] = word_counts[word] + 1
         else:
             word_counts[word] = 1
 
-        index += 1
+        index = index + 1
 
-    most_common_word = words[0]
-    highest_count = word_counts[most_common_word]
+    most_common = None
+    highest_count = 0
 
+    # Find the word with the highest count
     for word in word_counts:
         if word_counts[word] > highest_count:
-            most_common_word = word
             highest_count = word_counts[word]
+            most_common = word
 
-    return most_common_word
+    return most_common
 
 
+# Calculate the average word length
 def calculate_average_word_length(text):
-    """Calculate the average length of words, excluding punctuation.""" 
     words = re.findall(r"\b\w+\b", text)
 
-    if not words:
+    if len(words) == 0:
         return 0
 
     total_length = 0
 
     for word in words:
-        total_length += len(word)
+        total_length = total_length + len(word)
 
-    return total_length / len(words)
+    average = total_length / len(words)
+
+    return average
 
 
+# Count paragraphs
 def count_paragraphs(text):
-    """Count paragraphs separated by empty lines."""
     if text == "":
         return 1
 
-    paragraphs = re.split(r"\n\s*\n", text.strip())
+    paragraphs = text.strip().split("\n\n")
+
     return len(paragraphs)
 
 
+# Count sentences
 def count_sentences(text):
-    """Count sentences ending with ., !, or ?."""
     if text == "":
         return 1
 
     sentences = re.split(r"[.!?]+", text)
-    sentence_count = 0
+    count = 0
 
     for sentence in sentences:
-        if sentence.strip():
-            sentence_count += 1
+        if sentence.strip() != "":
+            count = count + 1
 
-    return sentence_count
+    return count
 
 
-# Text analysis output
-print("NEWS ARTICLE TEXT ANALYSIS")
-print("-" * 30)
+# Choose a word to search for
+search_word = "apple"
 
-word_to_search = "apple"
 
-specific_word_count = count_specific_word(
-    article_text,
-    word_to_search
-)
+# Run the functions
+word_count = count_specific_word(article_text, search_word)
 
 most_common_word = identify_most_common_word(article_text)
 
@@ -144,8 +144,13 @@ paragraph_count = count_paragraphs(article_text)
 sentence_count = count_sentences(article_text)
 
 
-print(f"Occurrences of '{word_to_search}': {specific_word_count}")
-print(f"Most common word: {most_common_word}")
-print(f"Average word length: {average_word_length:.2f}")
-print(f"Number of paragraphs: {paragraph_count}")
-print(f"Number of sentences: {sentence_count}")
+# Display the results
+print("NEWS ARTICLE ANALYSIS")
+print("---------------------")
+
+print("Word searched:", search_word)
+print("Number of occurrences:", word_count)
+print("Most common word:", most_common_word)
+print("Average word length:", average_word_length)
+print("Number of paragraphs:", paragraph_count)
+print("Number of sentences:", sentence_count)
